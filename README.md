@@ -4,9 +4,12 @@
 
 A fully reproducible, local evaluation framework benchmarking a simulated support triage agent on the supplied SWYNEX Task 4 dataset (`practice-data.csv`, **n = 24**) alongside two clearly labeled supplemental synthetic suites (**n = 20** adversarial guardrail tests and **n = 6** out-of-distribution paraphrase tests; **n = 50** total).
 
+- **Public GitHub Repository:** https://github.com/Rajsurya-r/SWYNEX-Deliver-evaluation-report
+- **Explanation Video (Google Drive):** https://drive.google.com/file/d/1oFzPe_YfMDxZRERqicQTkGE4m5CeAaJL/view?usp=drivesdk
+- **Release Package (ZIP):** https://github.com/Rajsurya-r/SWYNEX-Deliver-evaluation-report/releases/tag/v1.0.0
 - **Full Markdown Report:** [`EVALUATION-REPORT.md`](EVALUATION-REPORT.md)
 - **Publication-Grade PDF Report:** [`EVALUATION-REPORT.pdf`](EVALUATION-REPORT.pdf)
-- **Explanation Video (1080p MP4 with Captions):** [`explanation-video.mp4`](explanation-video.mp4)
+- **Explanation Video (in repo, 1080p MP4 with Captions):** [`explanation-video.mp4`](explanation-video.mp4)
 - **Submission Checklist:** [`CHECKLIST-COMPLETED.md`](CHECKLIST-COMPLETED.md)
 - **License:** [MIT License](LICENSE)
 
