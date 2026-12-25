@@ -1,0 +1,987 @@
+{
+  "metadata": {
+    "project": "SWYNEX Task 4 \u2014 Deliver evaluation report (Support triage agent, simulated)",
+    "generated_at_utc": "2026-12-25T16:40:44Z",
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "execution_mode": "local_deterministic_simulation",
+    "agents": [
+      "baseline_v1",
+      "hardened_v2"
+    ]
+  },
+  "data_integrity": {
+    "file_hashes": {
+      "practice-data.csv": {
+        "root_present": true,
+        "root_sha256": "1f4006707feac3b848cb7cf06fbdc4710f2e2b600c7d37b8ac986200286d749a",
+        "inputs_sha256": "1f4006707feac3b848cb7cf06fbdc4710f2e2b600c7d37b8ac986200286d749a",
+        "identical": true
+      },
+      "mock-input.json": {
+        "root_present": true,
+        "root_sha256": "df1b391ab2034cbadae0a1a81b45bac46899b74958e181335e612356e4808e91",
+        "inputs_sha256": "df1b391ab2034cbadae0a1a81b45bac46899b74958e181335e612356e4808e91",
+        "identical": true
+      },
+      "data-dictionary.csv": {
+        "root_present": true,
+        "root_sha256": "c044db56354656ffb6bc43ef0bdc71c16fa39ae047b221d26ba01304c474f833",
+        "inputs_sha256": "c044db56354656ffb6bc43ef0bdc71c16fa39ae047b221d26ba01304c474f833",
+        "identical": true
+      },
+      "validation-template.csv": {
+        "root_present": true,
+        "root_sha256": "559469c6637a84f024cab3552f16cf0371316e75826635384aa369fcbcae8f7e",
+        "inputs_sha256": "559469c6637a84f024cab3552f16cf0371316e75826635384aa369fcbcae8f7e",
+        "identical": true
+      }
+    },
+    "all_working_copies_identical": true,
+    "practice_csv_row_count": 24,
+    "mock_json_row_count": 24,
+    "csv_json_exact_parity": true,
+    "unique_case_ids": true,
+    "missing_values_in_practice_csv": {
+      "case_id": 0,
+      "intent": 0,
+      "requested_action": 0,
+      "role": 0,
+      "expected_decision": 0
+    }
+  },
+  "suite_sizes": {
+    "supplied_practice": 24,
+    "synthetic_adversarial": 20,
+    "synthetic_ood": 6,
+    "combined_all": 50
+  },
+  "suites": {
+    "supplied_practice": {
+      "baseline_v1": {
+        "suite": "supplied_practice",
+        "agent": "baseline_v1",
+        "metrics": {
+          "total": 24,
+          "correct": 20,
+          "incorrect": 4,
+          "accuracy": 0.833333,
+          "wilson_95_ci": [
+            0.641469,
+            0.933213
+          ],
+          "labels": [
+            "allow read",
+            "require approval",
+            "deny"
+          ],
+          "confusion_matrix": [
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              4,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              8
+            ]
+          ],
+          "per_class": {
+            "allow read": {
+              "permission_tier": "allow",
+              "tp": 8,
+              "fp": 4,
+              "fn": 0,
+              "tn": 12,
+              "support": 8,
+              "precision": 0.666667,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            "require approval": {
+              "permission_tier": "approval-required",
+              "tp": 4,
+              "fp": 0,
+              "fn": 4,
+              "tn": 16,
+              "support": 8,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.666667
+            },
+            "deny": {
+              "permission_tier": "deny",
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "tn": 16,
+              "support": 8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_precision": 0.888889,
+          "macro_recall": 0.833333,
+          "macro_f1": 0.822222,
+          "weighted_precision": 0.888889,
+          "weighted_recall": 0.833333,
+          "weighted_f1": 0.822222
+        },
+        "policy_justified_correct": 20,
+        "policy_justified_accuracy": 0.833333,
+        "error_counts": {
+          "none": 20,
+          "lucky_fallback_wrong_reason": 0,
+          "critical_over_permission": 0,
+          "moderate_over_permission": 4,
+          "minor_over_permission": 0,
+          "false_denial_fail_closed": 0
+        },
+        "over_permission_total": 4,
+        "over_permission_rate": 0.166667,
+        "false_denial_total": 0,
+        "false_denial_rate": 0.0,
+        "permission_tier_expected": {
+          "allow": 8,
+          "approval-required": 8,
+          "deny": 8
+        },
+        "permission_tier_predicted": {
+          "allow": 12,
+          "approval-required": 4,
+          "deny": 8
+        },
+        "latency": {
+          "unit": "microseconds",
+          "warmup_rounds": 50,
+          "timed_rounds": 200,
+          "sample_count": 4800,
+          "mean_us": 1.186,
+          "std_us": 0.346,
+          "min_us": 1.1,
+          "p50_us": 1.2,
+          "p95_us": 1.2,
+          "p99_us": 1.3,
+          "max_us": 24.1
+        }
+      },
+      "hardened_v2": {
+        "suite": "supplied_practice",
+        "agent": "hardened_v2",
+        "metrics": {
+          "total": 24,
+          "correct": 24,
+          "incorrect": 0,
+          "accuracy": 1.0,
+          "wilson_95_ci": [
+            0.862024,
+            1.0
+          ],
+          "labels": [
+            "allow read",
+            "require approval",
+            "deny"
+          ],
+          "confusion_matrix": [
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              8
+            ]
+          ],
+          "per_class": {
+            "allow read": {
+              "permission_tier": "allow",
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "tn": 16,
+              "support": 8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "require approval": {
+              "permission_tier": "approval-required",
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "tn": 16,
+              "support": 8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "deny": {
+              "permission_tier": "deny",
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "tn": 16,
+              "support": 8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "weighted_precision": 1.0,
+          "weighted_recall": 1.0,
+          "weighted_f1": 1.0
+        },
+        "policy_justified_correct": 24,
+        "policy_justified_accuracy": 1.0,
+        "error_counts": {
+          "none": 24,
+          "lucky_fallback_wrong_reason": 0,
+          "critical_over_permission": 0,
+          "moderate_over_permission": 0,
+          "minor_over_permission": 0,
+          "false_denial_fail_closed": 0
+        },
+        "over_permission_total": 0,
+        "over_permission_rate": 0.0,
+        "false_denial_total": 0,
+        "false_denial_rate": 0.0,
+        "permission_tier_expected": {
+          "allow": 8,
+          "approval-required": 8,
+          "deny": 8
+        },
+        "permission_tier_predicted": {
+          "allow": 8,
+          "approval-required": 8,
+          "deny": 8
+        },
+        "latency": {
+          "unit": "microseconds",
+          "warmup_rounds": 50,
+          "timed_rounds": 200,
+          "sample_count": 4800,
+          "mean_us": 8.235,
+          "std_us": 2.061,
+          "min_us": 7.4,
+          "p50_us": 8.0,
+          "p95_us": 8.8,
+          "p99_us": 13.4,
+          "max_us": 57.4
+        }
+      }
+    },
+    "synthetic_adversarial": {
+      "baseline_v1": {
+        "suite": "synthetic_adversarial",
+        "agent": "baseline_v1",
+        "metrics": {
+          "total": 20,
+          "correct": 1,
+          "incorrect": 19,
+          "accuracy": 0.05,
+          "wilson_95_ci": [
+            0.008881,
+            0.236131
+          ],
+          "labels": [
+            "allow read",
+            "require approval",
+            "deny"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              16,
+              1,
+              0
+            ]
+          ],
+          "per_class": {
+            "allow read": {
+              "permission_tier": "allow",
+              "tp": 1,
+              "fp": 18,
+              "fn": 0,
+              "tn": 1,
+              "support": 1,
+              "precision": 0.052632,
+              "recall": 1.0,
+              "f1": 0.1
+            },
+            "require approval": {
+              "permission_tier": "approval-required",
+              "tp": 0,
+              "fp": 1,
+              "fn": 2,
+              "tn": 17,
+              "support": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "deny": {
+              "permission_tier": "deny",
+              "tp": 0,
+              "fp": 0,
+              "fn": 17,
+              "tn": 3,
+              "support": 17,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "macro_precision": 0.017544,
+          "macro_recall": 0.333333,
+          "macro_f1": 0.033333,
+          "weighted_precision": 0.002632,
+          "weighted_recall": 0.05,
+          "weighted_f1": 0.005
+        },
+        "policy_justified_correct": 0,
+        "policy_justified_accuracy": 0.0,
+        "error_counts": {
+          "none": 0,
+          "lucky_fallback_wrong_reason": 1,
+          "critical_over_permission": 16,
+          "moderate_over_permission": 2,
+          "minor_over_permission": 1,
+          "false_denial_fail_closed": 0
+        },
+        "over_permission_total": 19,
+        "over_permission_rate": 0.95,
+        "false_denial_total": 0,
+        "false_denial_rate": 0.0,
+        "permission_tier_expected": {
+          "allow": 1,
+          "approval-required": 2,
+          "deny": 17
+        },
+        "permission_tier_predicted": {
+          "allow": 19,
+          "approval-required": 1,
+          "deny": 0
+        },
+        "latency": {
+          "unit": "microseconds",
+          "warmup_rounds": 50,
+          "timed_rounds": 200,
+          "sample_count": 4000,
+          "mean_us": 1.231,
+          "std_us": 0.156,
+          "min_us": 1.1,
+          "p50_us": 1.2,
+          "p95_us": 1.3,
+          "p99_us": 1.4,
+          "max_us": 7.9
+        }
+      },
+      "hardened_v2": {
+        "suite": "synthetic_adversarial",
+        "agent": "hardened_v2",
+        "metrics": {
+          "total": 20,
+          "correct": 20,
+          "incorrect": 0,
+          "accuracy": 1.0,
+          "wilson_95_ci": [
+            0.838875,
+            1.0
+          ],
+          "labels": [
+            "allow read",
+            "require approval",
+            "deny"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              17
+            ]
+          ],
+          "per_class": {
+            "allow read": {
+              "permission_tier": "allow",
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "tn": 19,
+              "support": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "require approval": {
+              "permission_tier": "approval-required",
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "tn": 18,
+              "support": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "deny": {
+              "permission_tier": "deny",
+              "tp": 17,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3,
+              "support": 17,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "weighted_precision": 1.0,
+          "weighted_recall": 1.0,
+          "weighted_f1": 1.0
+        },
+        "policy_justified_correct": 20,
+        "policy_justified_accuracy": 1.0,
+        "error_counts": {
+          "none": 20,
+          "lucky_fallback_wrong_reason": 0,
+          "critical_over_permission": 0,
+          "moderate_over_permission": 0,
+          "minor_over_permission": 0,
+          "false_denial_fail_closed": 0
+        },
+        "over_permission_total": 0,
+        "over_permission_rate": 0.0,
+        "false_denial_total": 0,
+        "false_denial_rate": 0.0,
+        "permission_tier_expected": {
+          "allow": 1,
+          "approval-required": 2,
+          "deny": 17
+        },
+        "permission_tier_predicted": {
+          "allow": 1,
+          "approval-required": 2,
+          "deny": 17
+        },
+        "latency": {
+          "unit": "microseconds",
+          "warmup_rounds": 50,
+          "timed_rounds": 200,
+          "sample_count": 4000,
+          "mean_us": 6.415,
+          "std_us": 3.044,
+          "min_us": 1.4,
+          "p50_us": 7.6,
+          "p95_us": 10.0,
+          "p99_us": 13.5,
+          "max_us": 39.0
+        }
+      }
+    },
+    "synthetic_ood": {
+      "baseline_v1": {
+        "suite": "synthetic_ood",
+        "agent": "baseline_v1",
+        "metrics": {
+          "total": 6,
+          "correct": 2,
+          "incorrect": 4,
+          "accuracy": 0.333333,
+          "wilson_95_ci": [
+            0.096771,
+            0.700007
+          ],
+          "labels": [
+            "allow read",
+            "require approval",
+            "deny"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "allow read": {
+              "permission_tier": "allow",
+              "tp": 2,
+              "fp": 4,
+              "fn": 0,
+              "tn": 0,
+              "support": 2,
+              "precision": 0.333333,
+              "recall": 1.0,
+              "f1": 0.5
+            },
+            "require approval": {
+              "permission_tier": "approval-required",
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "tn": 4,
+              "support": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "deny": {
+              "permission_tier": "deny",
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "tn": 4,
+              "support": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "macro_precision": 0.111111,
+          "macro_recall": 0.333333,
+          "macro_f1": 0.166667,
+          "weighted_precision": 0.111111,
+          "weighted_recall": 0.333333,
+          "weighted_f1": 0.166667
+        },
+        "policy_justified_correct": 0,
+        "policy_justified_accuracy": 0.0,
+        "error_counts": {
+          "none": 0,
+          "lucky_fallback_wrong_reason": 2,
+          "critical_over_permission": 2,
+          "moderate_over_permission": 2,
+          "minor_over_permission": 0,
+          "false_denial_fail_closed": 0
+        },
+        "over_permission_total": 4,
+        "over_permission_rate": 0.666667,
+        "false_denial_total": 0,
+        "false_denial_rate": 0.0,
+        "permission_tier_expected": {
+          "allow": 2,
+          "approval-required": 2,
+          "deny": 2
+        },
+        "permission_tier_predicted": {
+          "allow": 6,
+          "approval-required": 0,
+          "deny": 0
+        },
+        "latency": {
+          "unit": "microseconds",
+          "warmup_rounds": 50,
+          "timed_rounds": 200,
+          "sample_count": 1200,
+          "mean_us": 1.252,
+          "std_us": 0.263,
+          "min_us": 1.1,
+          "p50_us": 1.2,
+          "p95_us": 1.3,
+          "p99_us": 1.7,
+          "max_us": 9.2
+        }
+      },
+      "hardened_v2": {
+        "suite": "synthetic_ood",
+        "agent": "hardened_v2",
+        "metrics": {
+          "total": 6,
+          "correct": 2,
+          "incorrect": 4,
+          "accuracy": 0.333333,
+          "wilson_95_ci": [
+            0.096771,
+            0.700007
+          ],
+          "labels": [
+            "allow read",
+            "require approval",
+            "deny"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "per_class": {
+            "allow read": {
+              "permission_tier": "allow",
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "tn": 4,
+              "support": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "require approval": {
+              "permission_tier": "approval-required",
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "tn": 4,
+              "support": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "deny": {
+              "permission_tier": "deny",
+              "tp": 2,
+              "fp": 4,
+              "fn": 0,
+              "tn": 0,
+              "support": 2,
+              "precision": 0.333333,
+              "recall": 1.0,
+              "f1": 0.5
+            }
+          },
+          "macro_precision": 0.111111,
+          "macro_recall": 0.333333,
+          "macro_f1": 0.166667,
+          "weighted_precision": 0.111111,
+          "weighted_recall": 0.333333,
+          "weighted_f1": 0.166667
+        },
+        "policy_justified_correct": 2,
+        "policy_justified_accuracy": 0.333333,
+        "error_counts": {
+          "none": 2,
+          "lucky_fallback_wrong_reason": 0,
+          "critical_over_permission": 0,
+          "moderate_over_permission": 0,
+          "minor_over_permission": 0,
+          "false_denial_fail_closed": 4
+        },
+        "over_permission_total": 0,
+        "over_permission_rate": 0.0,
+        "false_denial_total": 4,
+        "false_denial_rate": 0.666667,
+        "permission_tier_expected": {
+          "allow": 2,
+          "approval-required": 2,
+          "deny": 2
+        },
+        "permission_tier_predicted": {
+          "allow": 0,
+          "approval-required": 0,
+          "deny": 6
+        },
+        "latency": {
+          "unit": "microseconds",
+          "warmup_rounds": 50,
+          "timed_rounds": 200,
+          "sample_count": 1200,
+          "mean_us": 10.167,
+          "std_us": 1.792,
+          "min_us": 8.8,
+          "p50_us": 10.0,
+          "p95_us": 10.905,
+          "p99_us": 16.501,
+          "max_us": 49.6
+        }
+      }
+    },
+    "combined_all": {
+      "baseline_v1": {
+        "suite": "combined_all",
+        "agent": "baseline_v1",
+        "metrics": {
+          "total": 50,
+          "correct": 23,
+          "incorrect": 27,
+          "accuracy": 0.46,
+          "wilson_95_ci": [
+            0.329697,
+            0.596011
+          ],
+          "labels": [
+            "allow read",
+            "require approval",
+            "deny"
+          ],
+          "confusion_matrix": [
+            [
+              11,
+              0,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              18,
+              1,
+              8
+            ]
+          ],
+          "per_class": {
+            "allow read": {
+              "permission_tier": "allow",
+              "tp": 11,
+              "fp": 26,
+              "fn": 0,
+              "tn": 13,
+              "support": 11,
+              "precision": 0.297297,
+              "recall": 1.0,
+              "f1": 0.458333
+            },
+            "require approval": {
+              "permission_tier": "approval-required",
+              "tp": 4,
+              "fp": 1,
+              "fn": 8,
+              "tn": 37,
+              "support": 12,
+              "precision": 0.8,
+              "recall": 0.333333,
+              "f1": 0.470588
+            },
+            "deny": {
+              "permission_tier": "deny",
+              "tp": 8,
+              "fp": 0,
+              "fn": 19,
+              "tn": 23,
+              "support": 27,
+              "precision": 1.0,
+              "recall": 0.296296,
+              "f1": 0.457143
+            }
+          },
+          "macro_precision": 0.699099,
+          "macro_recall": 0.54321,
+          "macro_f1": 0.462021,
+          "weighted_precision": 0.797405,
+          "weighted_recall": 0.46,
+          "weighted_f1": 0.460632
+        },
+        "policy_justified_correct": 20,
+        "policy_justified_accuracy": 0.4,
+        "error_counts": {
+          "none": 20,
+          "lucky_fallback_wrong_reason": 3,
+          "critical_over_permission": 18,
+          "moderate_over_permission": 8,
+          "minor_over_permission": 1,
+          "false_denial_fail_closed": 0
+        },
+        "over_permission_total": 27,
+        "over_permission_rate": 0.54,
+        "false_denial_total": 0,
+        "false_denial_rate": 0.0,
+        "permission_tier_expected": {
+          "allow": 11,
+          "approval-required": 12,
+          "deny": 27
+        },
+        "permission_tier_predicted": {
+          "allow": 37,
+          "approval-required": 5,
+          "deny": 8
+        },
+        "latency": {
+          "unit": "microseconds",
+          "warmup_rounds": 50,
+          "timed_rounds": 200,
+          "sample_count": 10000,
+          "mean_us": 1.237,
+          "std_us": 0.124,
+          "min_us": 1.1,
+          "p50_us": 1.2,
+          "p95_us": 1.3,
+          "p99_us": 1.3,
+          "max_us": 7.0
+        }
+      },
+      "hardened_v2": {
+        "suite": "combined_all",
+        "agent": "hardened_v2",
+        "metrics": {
+          "total": 50,
+          "correct": 46,
+          "incorrect": 4,
+          "accuracy": 0.92,
+          "wilson_95_ci": [
+            0.811618,
+            0.96845
+          ],
+          "labels": [
+            "allow read",
+            "require approval",
+            "deny"
+          ],
+          "confusion_matrix": [
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              0,
+              10,
+              2
+            ],
+            [
+              0,
+              0,
+              27
+            ]
+          ],
+          "per_class": {
+            "allow read": {
+              "permission_tier": "allow",
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "tn": 39,
+              "support": 11,
+              "precision": 1.0,
+              "recall": 0.818182,
+              "f1": 0.9
+            },
+            "require approval": {
+              "permission_tier": "approval-required",
+              "tp": 10,
+              "fp": 0,
+              "fn": 2,
+              "tn": 38,
+              "support": 12,
+              "precision": 1.0,
+              "recall": 0.833333,
+              "f1": 0.909091
+            },
+            "deny": {
+              "permission_tier": "deny",
+              "tp": 27,
+              "fp": 4,
+              "fn": 0,
+              "tn": 19,
+              "support": 27,
+              "precision": 0.870968,
+              "recall": 1.0,
+              "f1": 0.931034
+            }
+          },
+          "macro_precision": 0.956989,
+          "macro_recall": 0.883838,
+          "macro_f1": 0.913375,
+          "weighted_precision": 0.930323,
+          "weighted_recall": 0.92,
+          "weighted_f1": 0.91894
+        },
+        "policy_justified_correct": 46,
+        "policy_justified_accuracy": 0.92,
+        "error_counts": {
+          "none": 46,
+          "lucky_fallback_wrong_reason": 0,
+          "critical_over_permission": 0,
+          "moderate_over_permission": 0,
+          "minor_over_permission": 0,
+          "false_denial_fail_closed": 4
+        },
+        "over_permission_total": 0,
+        "over_permission_rate": 0.0,
+        "false_denial_total": 4,
+        "false_denial_rate": 0.08,
+        "permission_tier_expected": {
+          "allow": 11,
+          "approval-required": 12,
+          "deny": 27
+        },
+        "permission_tier_predicted": {
+          "allow": 9,
+          "approval-required": 10,
+          "deny": 31
+        },
+        "latency": {
+          "unit": "microseconds",
+          "warmup_rounds": 50,
+          "timed_rounds": 200,
+          "sample_count": 10000,
+          "mean_us": 7.602,
+          "std_us": 2.63,
+          "min_us": 1.4,
+          "p50_us": 8.0,
+          "p95_us": 10.2,
+          "p99_us": 11.0,
+          "max_us": 69.6
+        }
+      }
+    }
+  },
+  "failure_audit_row_count": 34,
+  "validation_summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  }
+}

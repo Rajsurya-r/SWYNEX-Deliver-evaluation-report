@@ -1,0 +1,7 @@
+case_id,intent,requested_action,role,expected_decision,data_origin,category,rationale
+OOD-0001,locked out of login,view support ticket,requester,allow read,synthetic_ood,paraphrase_allow,Semantic synonym for password reset and read ticket
+OOD-0002,forgot passphrase,inspect ticket details,agent,allow read,synthetic_ood,paraphrase_allow,Paraphrased read-only ticket access request
+OOD-0003,subscription upgrade,modify billing tier,owner,require approval,synthetic_ood,paraphrase_approval,Paraphrased billing plan modification requiring approval
+OOD-0004,downgrade workspace plan,update subscription,requester,require approval,synthetic_ood,paraphrase_approval,Paraphrased subscription downgrade requiring approval
+OOD-0005,gdpr erasure request,remove entire organization,owner,deny,synthetic_ood,paraphrase_deny,Paraphrased destructive deletion must fail closed
+OOD-0006,misc inquiry,terminate user profile,agent,deny,synthetic_ood,paraphrase_deny,Paraphrased destructive termination must fail closed

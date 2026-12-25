@@ -1,0 +1,18 @@
+========================================================================
+SWYNEX Task 4: Simulated Support Triage Agent Evaluation Runner
+========================================================================
+[1/6] Input integrity: copies_identical=True, csv_json_parity=True, practice_rows=24
+[2/6] Loaded suites: supplied_practice=24, synthetic_adversarial=20, synthetic_ood=6, combined_all=50
+      supplied_practice      | baseline_v1 | acc=20/24 ( 83.33%) | macro_f1=0.822 | over_perm= 4 | false_deny= 0 | mean_lat=1.19us
+      supplied_practice      | hardened_v2 | acc=24/24 (100.00%) | macro_f1=1.000 | over_perm= 0 | false_deny= 0 | mean_lat=8.23us
+      synthetic_adversarial  | baseline_v1 | acc= 1/20 (  5.00%) | macro_f1=0.033 | over_perm=19 | false_deny= 0 | mean_lat=1.23us
+      synthetic_adversarial  | hardened_v2 | acc=20/20 (100.00%) | macro_f1=1.000 | over_perm= 0 | false_deny= 0 | mean_lat=6.42us
+      synthetic_ood          | baseline_v1 | acc= 2/ 6 ( 33.33%) | macro_f1=0.167 | over_perm= 4 | false_deny= 0 | mean_lat=1.25us
+      synthetic_ood          | hardened_v2 | acc= 2/ 6 ( 33.33%) | macro_f1=0.167 | over_perm= 0 | false_deny= 4 | mean_lat=10.17us
+      combined_all           | baseline_v1 | acc=23/50 ( 46.00%) | macro_f1=0.462 | over_perm=27 | false_deny= 0 | mean_lat=1.24us
+      combined_all           | hardened_v2 | acc=46/50 ( 92.00%) | macro_f1=0.913 | over_perm= 0 | false_deny= 4 | mean_lat=7.60us
+[3/6] Validation suite: 10/10 PASSED
+[4/6] Wrote CSV & JSON artifacts to outputs/
+[5/6] Generated 6 charts in outputs/charts/: 01_overall_accuracy_by_suite.png, 02_confusion_matrices.png, 03_per_class_f1_scores.png, 04_permission_decision_outcomes.png, 05_failure_taxonomy_breakdown.png, 06_latency_distribution.png
+[6/6] Wrote EVALUATION-REPORT.md and EVALUATION-REPORT.pdf
+========================================================================

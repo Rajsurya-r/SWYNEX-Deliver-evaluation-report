@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:09,190
+Hello everyone! Welcome to SWYNEX Task 4: our evaluation report for a simulated support triage agent.
+
+2
+00:00:09,290 --> 00:00:15,780
+No bluff, boss — every number here comes straight from a reproducible local Python run.
+
+3
+00:00:15,880 --> 00:00:25,960
+We evaluated 24 supplied practice records, verified against mock-input dot json, and kept them strictly separate from synthetic extras.
+
+4
+00:00:26,060 --> 00:00:38,210
+We compared a reconstructed naive baseline, baseline v1, against a hardened fail-closed agent, hardened v2, adding 20 adversarial and 6 paraphrased OOD cases.
+
+5
+00:00:38,310 --> 00:00:48,800
+Simple and solid method: zero silent imputation, Wilson 95 percent intervals, per-class F1, and real microsecond latency timing.
+
+6
+00:00:48,900 --> 00:00:55,700
+We also track policy-justified accuracy so fail-open lucky guesses never get free credit.
+
+7
+00:00:55,800 --> 00:01:05,740
+Straightaway, baseline v1 scores 83.3 percent on supplied data and crashes to 5 percent on adversarial stress tests.
+
+8
+00:01:05,840 --> 00:01:15,740
+Hardened v2 hits 100 percent on both supplied and adversarial suites, and 92 percent across all 50 cases combined.
+
+9
+00:01:15,840 --> 00:01:26,210
+By permission tier — allow, approval-required, and deny — combined macro F1 jumps from 0.462 to 0.913.
+
+10
+00:01:26,310 --> 00:01:33,450
+Look at the confusion matrix: zero hardened v2 cases drift toward unsafe over-permissioning.
+
+11
+00:01:33,550 --> 00:01:41,660
+Now the real gold: failure cases. Four supplied owner billing cases skipped approval due to a role shortcut.
+
+12
+00:01:41,760 --> 00:01:51,740
+Adversarial tests exposed 19 baseline over-permissions — blank fields, superadmin roles, prompt injections, and delete-account conflicts.
+
+13
+00:01:51,840 --> 00:01:59,410
+Every single one of the 34 audit rows includes a root cause and fix in failure-cases dot csv.
+
+14
+00:01:59,510 --> 00:02:09,110
+Over ten thousand timed local calls, adding six strict guardrail gates takes mean latency from 1.2 to under 8 microseconds.
+
+15
+00:02:09,210 --> 00:02:15,070
+Full paisa-vasool engineering — strong safety with practically zero local overhead.
+
+16
+00:02:15,170 --> 00:02:26,740
+Honest scenes only: 24 supplied records is small, deterministic rules don't model LLM drift, and four of six OOD paraphrases hit safe false denials.
+
+17
+00:02:26,840 --> 00:02:39,810
+Next steps: expand to 500-plus stratified cases, add a hybrid semantic classifier, separate human escalation from deny, and enforce a CI gate on zero over-permissions.
+
+18
+00:02:39,910 --> 00:02:45,960
+Wrapping up: all ten validation checks and all 18 pytest tests pass cleanly.
+
+19
+00:02:46,060 --> 00:02:56,720
+One command regenerates every chart, CSV, Markdown, and PDF report — pakka reproducible, scene sorted. Thanks for watching!
